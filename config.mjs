@@ -1,0 +1,15 @@
+export default {
+  name: 'Naelios',
+  origin: 'http://localhost:4173',
+  indexable: false,
+  offer: { enabled: false, approvedTerms: '', fullFundingEnabled: false, fullFundingTerms: '' },
+  completedProjects: [],
+  logo: '',
+  partner: '',
+  whatsapp: '',
+  facebook: '',
+  instagram: '',
+  legal: { registration: '', address: '', publisher: '', host: '' },
+  regions: ['Normandie', 'Nouvelle-Aquitaine', 'Bretagne', 'Hauts-de-France', 'Grand Est', 'Occitanie', 'Pays de la Loire', 'Centre-Val de Loire', 'Île-de-France'],
+  activeRegions: [],
+};
