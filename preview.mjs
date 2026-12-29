@@ -5,7 +5,7 @@ import './build.mjs';
 
 const root = resolve('dist');
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.xml': 'application/xml', '.txt': 'text/plain', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
-const port = Number(process.env.NAELIOS_PORT || 4173);
+const port = Number(process.env.CHAUFFAGE_INFO_PORT || 4173);
 http.createServer(async (request, response) => {
   try {
     const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);

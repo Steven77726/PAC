@@ -1,4 +1,4 @@
-name: Publier Naelios
+name: Publier Chauffage Info Service
 on:
   push:
     branches: [main]
@@ -10,7 +10,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: naelios-pages
+  group: chauffage-info-service-pages
   cancel-in-progress: false
 
 jobs:
@@ -29,7 +29,7 @@ jobs:
       - run: npm run check
       - run: npm run build
         env:
-          NAELIOS_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          CHAUFFAGE_INFO_SITE_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

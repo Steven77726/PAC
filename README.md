@@ -1,4 +1,4 @@
-# Naelios
+# Chauffage Info Service
 
 Préproduction d’un site statique sur la pompe à chaleur air/eau. Node.js 22 ou version ultérieure. La construction et le lancement ne nécessitent aucun paquet tiers.
 

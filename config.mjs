@@ -1,5 +1,5 @@
 export default {
-  name: 'Naelios',
+  name: 'Chauffage Info Service',
   origin: 'http://localhost:4173',
   indexable: false,
   offer: { enabled: false, approvedTerms: '', fullFundingEnabled: false, fullFundingTerms: '' },

@@ -1,1 +1,1 @@
-{"name":"naelios","private":true,"type":"module","scripts":{"build":"node build.mjs","start":"node preview.mjs","check":"node check.mjs"}}
+{"name":"chauffage-info-service","private":true,"type":"module","scripts":{"build":"node build.mjs","start":"node preview.mjs","check":"node check.mjs"}}

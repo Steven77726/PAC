@@ -193,3 +193,9 @@
   border-right:1px solid var(--line);
   border-bottom:1px solid var(--line);
 }
+
+.home-hero > .wrap:first-child h1 { max-width:22ch; }
+.cee-banner { background:var(--pine); color:var(--cream); margin:1.15rem 0 1.5rem; padding:1.1rem 0; }
+.cee-banner-inner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.9rem 1.25rem; }
+.cee-banner h2 { font-size:clamp(1.35rem,2.4vw,2rem); }
+.cee-banner p { margin-top:.4rem; }
