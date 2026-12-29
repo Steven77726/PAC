@@ -1,6 +1,6 @@
 ---
 title: PAC à 1 € : les questions à poser avant de signer
-description: Une annonce à 1 € ne suffit pas à établir le coût réel du projet. Voici les chiffres et les conditions à demander par écrit.
+description: Une annonce à 1 € ne suffit pas à établir le montant final à payer. Voici les chiffres et les conditions à demander par écrit.
 category: Pompe à chaleur à 1 euro
 image: normandie
 sources: mpr,cee,guide

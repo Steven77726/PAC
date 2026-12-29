@@ -1,6 +1,6 @@
 ---
 title: Calculer son reste à charge après les aides
-description: Le reste à charge correspond aux coûts du projet après déduction des aides effectivement accordées et des remises. Le besoin de trésorerie dépend aussi du calendrier de paiement.
+description: Le reste à charge correspond au montant du devis après déduction des aides effectivement accordées et des remises. Le besoin de trésorerie dépend aussi du calendrier de paiement.
 category: Aides financières
 image: landes
 sources: mpr,cee,guide
@@ -18,4 +18,4 @@ Inscrivez séparément chaque prime, son statut et les conditions qui restent à
 
 ## Vérifier l’avance de fonds
 
-Reportez les acomptes, le paiement du solde et les dates probables de versement. Un projet peu coûteux au final peut demander une avance. Retrouvez [le dossier financement](/aides-financieres/).
+Reportez les acomptes, le paiement du solde et les dates probables de versement. Même avec des aides, une avance peut être nécessaire. Retrouvez [le dossier financement](/aides-financieres/).

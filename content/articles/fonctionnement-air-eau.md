@@ -10,7 +10,7 @@ updated: 2026-11-29
 
 ## De l’air extérieur à l’eau du circuit
 
-Dans l’unité extérieure, un fluide reçoit de la chaleur au contact de l’air. La compression élève sa température. Un échangeur transmet ensuite la chaleur à l’eau qui circule vers les radiateurs ou le plancher.
+Un fluide reçoit de la chaleur au contact de l’air. La compression élève sa température. Un échangeur transmet ensuite la chaleur à l’eau qui circule vers les radiateurs ou le plancher.
 
 ## Pourquoi la température des radiateurs compte
 

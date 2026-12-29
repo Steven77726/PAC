@@ -14,7 +14,6 @@ export const pages = {
   ], ['mpr','cee','guide'], ['aides-financieres','conditions-eligibilite']],
   'pompe-a-chaleur-air-eau': ['Pompe à chaleur air/eau', 'Une pompe à chaleur air/eau prélève de la chaleur dans l’air extérieur pour chauffer l’eau d’un circuit de radiateurs ou d’un plancher chauffant.', [
     ['Confort et consommation', 'Le rendement dépend du climat, de l’isolation et de la température requise par le circuit. Un réglage de la température de départ adapté au logement aide à optimiser la consommation.'],
-    ['Pensez à l’unité extérieure', 'L’installateur doit étudier l’emplacement, l’accès d’entretien, l’évacuation des condensats et les nuisances sonores.'],
   ], ['pac','ademe'], ['remplacement-chaudiere-fioul','remplacement-chaudiere-gaz']],
   'conditions-eligibilite': ['Conditions d’éligibilité', 'L’éligibilité s’apprécie aide par aide. Préparez les caractéristiques de votre logement, la composition de votre foyer et votre revenu fiscal de référence.', [
     ['Quelles conditions de revenus ?', 'Les catégories de ressources de MaPrimeRénov’ tiennent compte de la taille du foyer et de sa localisation. Consultez les barèmes officiels applicables au moment du dépôt. Les règles CEE sont distinctes.'],
@@ -29,15 +28,15 @@ export const pages = {
     ['Prévoir le versement', 'Anticipez les acomptes et vérifiez à quel moment la prime pourra être versée. Gardez le devis, la décision d’aide et la facture.'],
   ], ['mpr','guide'], ['certificats-economies-energie','conditions-eligibilite']],
   'certificats-economies-energie': ['Primes CEE pour une pompe à chaleur', 'Les certificats d’économies d’énergie permettent à des fournisseurs d’énergie et à leurs partenaires de proposer des primes pour certains travaux.', [
-    ['Lire la fiche air/eau', 'La fiche BAR-TH-171 décrit les critères applicables à une PAC air/eau. Vérifiez l’équipement, les justificatifs et les conditions de votre offre avant tout engagement.'],
-    ['Vérifier le Coup de pouce Chauffage', 'Le remplacement de certaines chaudières peut relever d’une offre bonifiée. Faites vérifier le type précis de chaudière et les dates applicables.'],
+    ['Fiche CEE BAR-TH-171', 'La fiche BAR-TH-171 décrit les critères applicables à une PAC air/eau. Vérifiez l’équipement, les justificatifs et les conditions de votre offre avant tout engagement.'],
+    ['Vérifier le Coup de pouce Chauffage', 'Le remplacement d’une chaudière éligible peut donner droit à une prime bonifiée. Si l’offre prévoit une déduction, la prime figure sur le devis et réduit le montant à payer.'],
   ], ['cee','quick'], ['remplacement-chaudiere-fioul','remplacement-chaudiere-gaz']],
   'remplacement-chaudiere-fioul': ['Remplacer une chaudière fioul', 'Une PAC air/eau peut reprendre le circuit de chauffage d’une chaudière fioul si les radiateurs peuvent chauffer correctement à une température adaptée.', [
     ['Faire vérifier le circuit', 'Demandez un calcul des déperditions, la température d’eau nécessaire les jours froids et les éventuels travaux sur le réseau.'],
-    ['Inclure le devenir de la cuve', 'Demandez qui prend en charge le traitement de la cuve et de la chaudière et si ces postes figurent au devis. Faites contrôler séparément les aides mobilisables.'],
+    ['Inclure le devenir de la cuve', 'Demandez qui prend en charge le traitement de la cuve et de la chaudière et si ces postes figurent au devis. Si votre offre prévoit une prime bonifiée déduite du devis, vérifiez le montant indiqué.'],
   ], ['quick','guide','ademe'], ['certificats-economies-energie','pompe-a-chaleur-air-eau']],
   'remplacement-chaudiere-gaz': ['Remplacer une chaudière gaz', 'Une PAC air/eau peut alimenter votre réseau de chauffage à eau. L’étude doit tenir compte de la température des radiateurs et de vos besoins en eau chaude.', [
-    ['Identifier votre chaudière', 'Relevez la référence et le type de chaudière avant de demander une étude. Ce détail peut modifier l’accès à une prime bonifiée.'],
+    ['Identifier votre chaudière', 'Relevez la référence et le type de chaudière avant de demander une étude. Si le remplacement est éligible à une offre bonifiée avec déduction, le devis indique la prime et le montant à payer.'],
     ['Faire chiffrer la transition', 'Clarifiez le devenir du raccordement gaz, la production d’eau chaude sanitaire et la puissance électrique nécessaire.'],
   ], ['quick','ademe'], ['certificats-economies-energie','pompe-a-chaleur-air-eau']],
   'qui-sommes-nous': ['Qui sommes-nous ?', 'Naelios est un apporteur d’affaires spécialisé dans la pompe à chaleur air/eau.', [
@@ -62,7 +61,7 @@ export const pages = {
   ], [], ['politique-confidentialite']],
 };
 export const faq = [
-  ['Peut-on obtenir une pompe à chaleur à 1 euro ?', 'Un reste à charge très faible peut dépendre du devis et du cumul d’aides accordées. Demandez les conditions par écrit et faites confirmer le coût final.'],
+  ['Peut-on obtenir une pompe à chaleur à 1 euro ?', 'Un reste à charge très faible peut dépendre du devis et du cumul d’aides accordées. Demandez les conditions par écrit et faites confirmer le reste à payer.'],
   ['Qui peut bénéficier des aides ?', 'Les critères dépendent du dispositif. Pour préparer une étude, réunissez les caractéristiques du logement, votre situation d’occupation et les informations fiscales demandées par le dispositif.'],
   ['Quelles sont les conditions de revenus ?', 'Pour MaPrimeRénov’, consultez la catégorie de ressources officielle correspondant à la composition et à la localisation de votre foyer. Les primes CEE suivent leurs propres règles.'],
   ['Comment vérifier mon éligibilité ?', 'Le questionnaire permet de préparer une première étude. France Rénov’ peut vous aider à identifier les dispositifs applicables. L’organisme concerné confirme chaque aide.'],

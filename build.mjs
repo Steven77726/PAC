@@ -1,7 +1,7 @@
 import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import config from './config.mjs';
-import { financingExamples, financingSources } from './content/financing.mjs';
+import { financingExamples } from './content/financing.mjs';
 import { sources, pages, faq, categories } from './content/pages.mjs';
 
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -26,7 +26,7 @@ const terms = euroEnabled || fullFundingEnabled ? '*Financement soumis aux condi
 const assets = {
   normandie: ['Chaumière normande à colombages entourée d’arbres et d’un jardin', 'Normandie', 'Pline', 'https://commons.wikimedia.org/wiki/File:Maison_normande_pr%C3%A8s_du_Val_de_la_Haie_en_descendant_du_plateau_de_Caux_DSC_0037.jpg', '3.0', 1250, 828],
   landes: ['Maison landaise traditionnelle avec façade claire et treille', 'Sud-Ouest', 'Pierre André Leclercq', 'https://commons.wikimedia.org/wiki/File:Maison_landaise_%C3%A0_colombage_avec_treille.jpg', '4.0', 1152, 864],
-  vaillant: ['Unité extérieure Vaillant aroTHERM plus adossée à une façade', 'Installation illustrée', 'Mueller felix', 'https://commons.wikimedia.org/wiki/File:W%C3%A4rmepumpe_Au%C3%9Feneinheit.jpg', '4.0', 1250, 833],
+  vaillant: ['Pompe à chaleur Vaillant aroTHERM plus près d’une façade', 'Installation illustrée', 'Mueller felix', 'https://commons.wikimedia.org/wiki/File:W%C3%A4rmepumpe_Au%C3%9Feneinheit.jpg', '4.0', 1250, 833],
   chaudiere: ['Intérieur d’une chaudière domestique au gaz', 'Chaudière gaz · illustration', 'The RedBurn', 'https://commons.wikimedia.org/wiki/File:Chaudi%C3%A8re_%C3%A0_gaz_Br%C3%B6tje_WGB_28_C_(int%C3%A9rieur).jpg', '4.0', 750, 1000],
   salon: ['Salon avec canapé et éclairage intérieur', 'Intérieur · illustration', 'IFERREIRO', 'https://commons.wikimedia.org/wiki/File:Livingroom.jpg', '3.0', 1000, 676],
   technicien: ['Technicien qui instrumente une unité de pompe à chaleur en laboratoire', 'Essai technique · illustration', 'NIST', 'https://commons.wikimedia.org/wiki/File:Heat_Pump_Air-Conditioning_Unit_(8621831347).jpg', null, 1000, 562],
@@ -54,11 +54,10 @@ function whatsappAction(label, button = false) {
 }
 const askOnWhatsapp = label => `<p class="wa-context">${whatsappAction(label)}</p>`;
 const list = slugs => `<ul>${slugs.map(slug=>`<li>${internal(slug)}</li>`).join('')}</ul>`;
-const refs = keys => keys.length ? `<h2>Sources officielles</h2><ul>${keys.map(key=>`<li><a href="${sources[key][1]}">${sources[key][0]}</a></li>`).join('')}</ul>` : '';
 const more = slugs => slugs.length ? `<h2>À lire aussi</h2>${list(slugs)}` : '';
 const meta = (published = date, updated = date) => `<small class="meta">${escape(author)} · Publié le <time datetime="${published}">${dateLabel(published)}</time> · Mis à jour le <time datetime="${updated}">${dateLabel(updated)}</time></small>`;
 const crumb = (title, blog) => `<nav class="crumb ${blog ? 'narrow' : 'wrap'}" aria-label="Fil d’Ariane"><a href="/">Accueil</a> / ${blog ? internal('blog','Blog') + ' / ' : ''}<span aria-current="page">${escape(title)}</span></nav>`;
-const footer = `<footer class="foot"><div class="wrap"><div class="footgrid"><div>${wordmark}<p>Apporteur d’affaires spécialisé dans la pompe à chaleur air/eau.</p>${socials}</div><div><h2>Votre projet</h2>${list(['pompe-a-chaleur-1-euro','pompe-a-chaleur-air-eau','aides-financieres','questions-frequentes'])}</div><div><h2>Naelios</h2>${list(['qui-sommes-nous','contact','mentions-legales','politique-confidentialite','politique-cookies'])}</div></div><div class="footend"><small>© ${date.slice(0,4)} ${escape(config.name)} · Questionnaire de démonstration</small></div></div></footer>`;
+const footer = home => `<footer class="foot"><div class="wrap"><div class="footgrid"><div>${wordmark}<p>${home ? "Pompes à chaleur air/eau et aides à l’installation." : "Apporteur d’affaires spécialisé dans la pompe à chaleur air/eau."}</p>${socials}</div><div><h2>Votre projet</h2>${list(['pompe-a-chaleur-1-euro','pompe-a-chaleur-air-eau','aides-financieres','questions-frequentes'])}</div><div><h2>Naelios</h2>${list(['qui-sommes-nous','contact','mentions-legales','politique-confidentialite','politique-cookies'])}</div></div><div class="footend"><small>© ${date.slice(0,4)} ${escape(config.name)} · Questionnaire de démonstration</small></div></div></footer>`;
 const routeMap = new Map();
 function add(path, title, description, body, options = {}) {
   const {blog = false, type = 'WebPage', scripts = [], landing = false, noindex = false, image, published, updated} = options;
@@ -74,7 +73,7 @@ function add(path, title, description, body, options = {}) {
     {'@type':type, name:title, ...(type === 'Article' ? {headline:title,datePublished:published,dateModified:updated,publisher:{'@id':origin+'/#naelios'},author:{'@id':origin+'/#naelios'}} : {}), url, description, ...(image ? {image:origin+'/images/'+image+'.jpg'} : {})},
     ...(!home && path !== '/404.html' ? [{'@type':'BreadcrumbList',itemListElement:breadcrumbs}] : []),
   ];
-  routeMap.set(path, {robots, html:`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${escape(title)} | ${escape(config.name)}</title><meta name="description" content="${escape(description)}"><meta name="robots" content="${robots}"><link rel="canonical" href="${escape(url)}"><meta property="og:type" content="${type === 'Article' ? 'article' : 'website'}"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="${escape(config.name)}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${escape(url)}">${image && existsSync(`public/images/${image}.jpg`) ? `<meta property="og:image" content="${origin}/images/${image}.jpg">` : ''}<meta name="theme-color" content="#123b30"><meta name="referrer" content="same-origin"><link rel="stylesheet" href="/style.css"><script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':schema}).replace(/</g,'\\u003c')}</script><script src="/attribution.js" defer></script>${scripts.map(src=>`<script src="${src}" defer></script>`).join('')}</head><body${landing ? ' class="meta-landing"' : ''}><a class="skip" href="#contenu">Aller au contenu</a><header class="sitehead"><div class="wrap headrow">${wordmark}<nav class="desktop-nav" aria-label="Navigation principale">${nav}</nav>${cta()}<details class="mobile-nav"><summary>Menu</summary><nav aria-label="Navigation mobile">${nav}<a href="${q}">Découvrir mes aides</a></nav></details></div></header><main id="contenu">${body}</main>${footer}<div class="contact-dock${landing ? ' contact-dock-meta' : ''}">${landing ? `<div class="sticky-mobile">${cta('gold')}</div>` : ''}${whatsapp}</div></body></html>`});
+  routeMap.set(path, {robots, html:`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${escape(title)} | ${escape(config.name)}</title><meta name="description" content="${escape(description)}"><meta name="robots" content="${robots}"><link rel="canonical" href="${escape(url)}"><meta property="og:type" content="${type === 'Article' ? 'article' : 'website'}"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="${escape(config.name)}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${escape(url)}">${image && existsSync(`public/images/${image}.jpg`) ? `<meta property="og:image" content="${origin}/images/${image}.jpg">` : ''}<meta name="theme-color" content="#123b30"><meta name="referrer" content="same-origin"><link rel="stylesheet" href="/style.css"><script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':schema}).replace(/</g,'\\u003c')}</script><script src="/attribution.js" defer></script>${scripts.map(src=>`<script src="${src}" defer></script>`).join('')}</head><body${landing ? ' class="meta-landing"' : ''}><a class="skip" href="#contenu">Aller au contenu</a><header class="sitehead"><div class="wrap headrow">${wordmark}<nav class="desktop-nav" aria-label="Navigation principale">${nav}</nav>${cta()}<details class="mobile-nav"><summary>Menu</summary><nav aria-label="Navigation mobile">${nav}<a href="${q}">Découvrir mes aides</a></nav></details></div></header><main id="contenu">${body}</main>${footer(home)}<div class="contact-dock${landing ? ' contact-dock-meta' : ''}">${landing ? `<div class="sticky-mobile">${cta('gold')}</div>` : ''}${whatsapp}</div></body></html>`});
 }
 const heading = (title, description, eyebrow = '') => `<div class="section-head">${eyebrow ? `<span class="eyebrow">${eyebrow}</span>` : ''}<h2>${title}</h2>${description ? `<p>${description}</p>` : ''}</div>`;
 const articleHead = (title, description, credit = '') => `<header class="articlehead narrow"><h1>${escape(title)}</h1><p>${escape(description)}</p>${credit}</header>`;
@@ -116,7 +115,6 @@ const financeCards = financingExamples.map(({profile, category, area, heating, c
   const covered = mpr + cee + other;
   const rate = Math.round(100 * covered / cost);
   const labels = [
-    ['Installation TTC (hypothèse)', euro(cost)],
     ['MaPrimeRénov’ (si accordée)', '−' + euro(mpr)],
     ['Prime CEE (hypothèse)', '−' + euro(cee)],
     ['Autres financements', other ? '−' + euro(other) : 'Aucun'],
@@ -136,8 +134,8 @@ const financeCards = financingExamples.map(({profile, category, area, heating, c
 const finance = `<section class="section finance-section" id="financement"><div class="wrap">
   ${heading('Quel budget après les aides ?', 'Trois exemples fictifs et non contractuels pour comprendre le passage du devis au reste à payer.')}
   <div class="cards finance-grid">${financeCards}</div>
-  <div class="finance-notes"><p>Le devis et la prime CEE sont des hypothèses propres à chaque exemple. Les forfaits MaPrimeRénov’ reflètent le barème 2026 pour une PAC air/eau, sous réserve d’éligibilité. Le cumul, les plafonds et le calendrier de versement sont à vérifier pour chaque dossier. Le montant de CEE dépend de l’offre et de l’opération.</p>
-  <p><a href="${financingSources.scale}">Barème officiel 2026</a> · <a href="${financingSources.mpr}">Conditions MaPrimeRénov’</a> · <a href="${financingSources.cee}">Fiche CEE air/eau</a></p></div>
+  <div class="finance-notes"><p>Chaque exemple repose sur un devis et une prime CEE hypothétiques. Les forfaits MaPrimeRénov’ reflètent le barème 2026 pour une PAC air/eau, sous réserve d’éligibilité. Le cumul, les plafonds et le calendrier de versement sont à vérifier pour chaque dossier. Le montant de CEE dépend de l’offre et de l’opération.</p>
+  </div>
   ${cta()}
 </div></section>`;
 const homeHero = `<section class="hero home-hero"><div class="wrap hero-grid">
@@ -185,7 +183,6 @@ const home = `
       </article>
     </div>
   </div></section>
-  <aside class="strip"><div class="wrap">${internal('qui-sommes-nous','Naelios · Apporteur d’affaires')}</div></aside>
   ${finance}
   <section class="section white"><div class="wrap split">
     <div>${heading('De votre projet au devis','')}</div>
@@ -217,9 +214,9 @@ add('/aides-pompe-a-chaleur/', 'Les aides pour votre pompe à chaleur', 'Découv
 for (const [slug,[title,description,sections,resources,related]] of Object.entries(pages)) {
   const detail = slug === 'mentions-legales' && Object.values(config.legal).some(Boolean) ? `<ul>${Object.entries({registration:'Immatriculation',address:'Adresse',publisher:'Direction de publication',host:'Hébergement'}).filter(([key])=>config.legal[key]).map(([key,label])=>`<li>${label} · ${escape(config.legal[key])}</li>`).join('')}</ul>` : '';
   const comparison = slug === 'aides-financieres' ? `<div class="table-scroll"><table><caption>Où vérifier chaque aide</caption><thead><tr><th scope="col">Dispositif</th><th scope="col">Interlocuteur</th></tr></thead><tbody><tr><td>MaPrimeRénov’</td><td>France Rénov’ / Anah</td></tr><tr><td>CEE</td><td>Fournisseur ou partenaire du dispositif</td></tr><tr><td>Aides locales</td><td>Collectivité</td></tr></tbody></table></div>` : '';
-  add('/'+slug+'/',title,description,`${crumb(title)}${articleHead(title,description,resources.length ? meta() : '')}<div class="narrow prose">${sections.map(([h,p])=>`<section><h2>${h}</h2><p>${escape(p)}</p></section>`).join('')}${slug === 'remplacement-chaudiere-gaz' ? photo('chaudiere') : ''}${detail}${comparison}${slug === 'contact' ? askOnWhatsapp('Une question ? Parlons sur WhatsApp.') : ''}${refs(resources)}${more(related)}${cta()}</div>`);
+  add('/'+slug+'/',title,description,`${crumb(title)}${articleHead(title,description,resources.length ? meta() : '')}<div class="narrow prose">${sections.map(([h,p])=>`<section><h2>${h}</h2><p>${escape(p)}</p></section>`).join('')}${slug === 'remplacement-chaudiere-gaz' ? photo('chaudiere') : ''}${detail}${comparison}${slug === 'contact' ? askOnWhatsapp('Une question ? Parlons sur WhatsApp.') : ''}${more(related)}${cta()}</div>`);
 }
-add('/questions-frequentes/', 'Questions fréquentes sur la pompe à chaleur', 'Réponses sur les aides, le reste à charge et le remplacement d’une chaudière.', `${crumb('Questions fréquentes')}${articleHead('Questions fréquentes','Les aides, le financement et l’installation d’une pompe à chaleur air/eau.',meta())}<div class="narrow prose">${accordion(faq)}${askOnWhatsapp('Vous souhaitez en savoir plus ? Échangez avec un conseiller sur WhatsApp.')}${refs(['mpr','cee','pac','guide'])}${cta()}</div>`);
+add('/questions-frequentes/', 'Questions fréquentes sur la pompe à chaleur', 'Réponses sur les aides, le reste à charge et le remplacement d’une chaudière.', `${crumb('Questions fréquentes')}${articleHead('Questions fréquentes','Les aides, le financement et l’installation d’une pompe à chaleur air/eau.',meta())}<div class="narrow prose">${accordion(faq)}${askOnWhatsapp('Vous souhaitez en savoir plus ? Échangez avec un conseiller sur WhatsApp.')}${cta()}</div>`);
 add('/questionnaire/', 'Questionnaire d’éligibilité', 'Testez le parcours Naelios avec un profil fictif et découvrez les informations utiles à une étude.', `${crumb('Questionnaire')}<div class="narrow quiz-page"><h1>Vérifier mon éligibilité</h1>${demoNotice}${quizMount}${askOnWhatsapp("Vous préférez poser une question avant de continuer ? Écrivez-nous sur WhatsApp.")}</div>`, {scripts:['/quiz.js'],noindex:true});
 const activeCategories = categories.filter(category=>articles.some(a=>a.category === category));
 const perPage = 12;
@@ -239,7 +236,7 @@ add('/blog/', 'Le journal Naelios', 'Conseils et dossiers sur la pompe à chaleu
 for (const a of articles) {
   const toc = [...a.body.matchAll(/^## (.+)$/gm)].map(([,title])=>`<li><a href="#${clean(title)}">${escape(title)}</a></li>`).join('');
   const related = articles.filter(other=>other !== a).sort((left,right)=>Number(right.category === a.category)-Number(left.category === a.category)).slice(0,3);
-  add('/blog/'+a.key+'/',a.title,a.description,`${crumb(a.title,true)}<article>${articleHead(a.title,a.description,meta(a.published,a.updated))}<div class="narrow prose">${photo(a.image)}<nav aria-label="Sommaire"><h2>Sommaire</h2><ol>${toc}</ol></nav>${markdown(a.body)}${refs(a.refs)}<h2>Articles associés</h2><ul>${related.map(other=>`<li>${articleLink(other)}</li>`).join('')}</ul>${cta()}</div></article>`, {blog:true,type:'Article',image:a.image,published:a.published,updated:a.updated});
+  add('/blog/'+a.key+'/',a.title,a.description,`${crumb(a.title,true)}<article>${articleHead(a.title,a.description,meta(a.published,a.updated))}<div class="narrow prose">${photo(a.image)}<nav aria-label="Sommaire"><h2>Sommaire</h2><ol>${toc}</ol></nav>${markdown(a.body)}<h2>Articles associés</h2><ul>${related.map(other=>`<li>${articleLink(other)}</li>`).join('')}</ul>${cta()}</div></article>`, {blog:true,type:'Article',image:a.image,published:a.published,updated:a.updated});
 }
 for (const region of config.activeRegions) {
   if (!config.regions.includes(region.name) || !region.description || !region.localDetail || !region.source || !region.source.startsWith('https://')) throw new Error('Contenu régional spécifique et source officielle requis.');
