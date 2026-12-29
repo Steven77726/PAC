@@ -43,7 +43,7 @@ export const pages = {
     ['Identifier votre chaudière', 'Relevez la référence et le type de chaudière avant de demander une étude. Si le remplacement est éligible à une offre bonifiée avec déduction, le devis indique la prime et le montant à payer.'],
     ['Faire chiffrer la transition', 'Clarifiez le devenir du raccordement gaz, la production d’eau chaude sanitaire et la puissance électrique nécessaire.'],
   ], ['quick','ademe'], ['certificats-economies-energie','pompe-a-chaleur-air-eau']],
-  'qui-sommes-nous': ['Qui sommes-nous ?', 'Chauffage Info Service est un apporteur d’affaires spécialisé dans la pompe à chaleur air/eau.', [
+  'qui-sommes-nous': ['Qui sommes-nous ?', 'Chauffage Info Service oriente les particuliers vers une entreprise partenaire pour les projets de pompe à chaleur air/eau.', [
     ['Le rôle de Chauffage Info Service', 'Chauffage Info Service prépare la qualification des demandes pour une future mise en relation avec une entreprise partenaire.'],
     ['Partenaire et installateur', 'Le partenaire étudie le projet et gère la relation commerciale. L’installateur réalise les travaux et assume les obligations liées à la pose, à la conformité et aux garanties.'],
   ], [], ['contact','politique-confidentialite']],
@@ -51,7 +51,7 @@ export const pages = {
     ['Tester le parcours', 'Le questionnaire de démonstration permet de découvrir les étapes d’une demande de rappel avec un profil fictif.'],
     ['Parler à un conseiller public', 'France Rénov’ propose un accompagnement pour comprendre les aides et préparer votre projet.'],
   ], ['guide'], ['questionnaire','qui-sommes-nous']],
-  'mentions-legales': ['Mentions légales', 'Chauffage Info Service est l’exploitant de cette préproduction et intervient comme apporteur d’affaires.', [
+  'mentions-legales': ['Mentions légales', 'Chauffage Info Service exploite cette préproduction et assure la mise en relation avec une entreprise partenaire.', [
     ['Éditeur et hébergement', 'Les coordonnées légales, l’immatriculation, la direction de publication et l’identité de l’hébergeur restent à renseigner avant l’ouverture publique.'],
     ['Photographies', 'Les crédits et les licences des photos intégrées figurent également sous les visuels correspondants.'],
   ], [], ['qui-sommes-nous','politique-confidentialite']],
