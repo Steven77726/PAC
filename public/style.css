@@ -162,3 +162,34 @@
 .lifestyle-photos { align-items:start; }
 .project-pair h3 { margin-bottom:.85rem; }
 .project-pair + .project-pair { margin-top:2rem; }
+
+.whatsapp-widget { position:relative; flex:none; }
+.whatsapp-bubble {
+  position:absolute;
+  right:0;
+  bottom:calc(100% + .55rem);
+  width:max-content;
+  max-width:min(10rem, 45vw);
+  padding:.42rem .65rem;
+  border:1px solid var(--line);
+  border-radius:.75rem;
+  background:var(--cream);
+  box-shadow:0 3px 12px #123b3018;
+  color:var(--pine);
+  font-size:.875rem;
+  font-weight:650;
+  line-height:1.35;
+  pointer-events:none;
+}
+.whatsapp-bubble::after {
+  content:'';
+  position:absolute;
+  right:1.2rem;
+  bottom:-.29rem;
+  width:.5rem;
+  height:.5rem;
+  transform:rotate(45deg);
+  background:var(--cream);
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
